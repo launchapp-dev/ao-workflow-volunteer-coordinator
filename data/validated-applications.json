@@ -1,0 +1,312 @@
+{
+  "ingested_at": "2026-03-31T11:41:21.157153+00:00",
+  "source_file": "data/applications.csv",
+  "total_rows": 12,
+  "complete": 11,
+  "incomplete_flagged": 1,
+  "applications": [
+    {
+      "id": "APP-001",
+      "name": "Sarah Mitchell",
+      "email": "sarah.mitchell@email.com",
+      "phone": "(217)555-1001",
+      "skills": [
+        "tutoring",
+        "education",
+        "spanish",
+        "childcare"
+      ],
+      "availability_raw": "Monday 9-5,Wednesday 9-5,Saturday 9-12",
+      "interests": [
+        "youth-programs"
+      ],
+      "max_hours_per_week": 10,
+      "commitment_months": 6,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Tom Mitchell",
+        "phone": "(217)555-1002"
+      },
+      "notes": "Former elementary school teacher. Bilingual English/Spanish.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-002",
+      "name": "David Park",
+      "email": "david.park@email.com",
+      "phone": "(217)555-1003",
+      "skills": [
+        "food safety",
+        "inventory management",
+        "forklift certification",
+        "customer service"
+      ],
+      "availability_raw": "Tuesday 6-10,Thursday 6-10,Saturday 8-4",
+      "interests": [
+        "food-bank"
+      ],
+      "max_hours_per_week": 12,
+      "commitment_months": 12,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Jenny Park",
+        "phone": "(217)555-1004"
+      },
+      "notes": "3 years warehouse experience. Certified forklift operator.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-003",
+      "name": "Amara Osei",
+      "email": "amara.osei@email.com",
+      "phone": "(217)555-1005",
+      "skills": [
+        "companionship",
+        "meal prep",
+        "light housekeeping",
+        "driving"
+      ],
+      "availability_raw": "Monday 10-3,Wednesday 10-3,Friday 10-3",
+      "interests": [
+        "elder-care"
+      ],
+      "max_hours_per_week": 8,
+      "commitment_months": 6,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Kwame Osei",
+        "phone": "(217)555-1006"
+      },
+      "notes": "Cared for elderly grandmother for 4 years. Has own vehicle.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-004",
+      "name": "Tyler Brooks",
+      "email": "tyler.brooks@email.com",
+      "phone": "(217)555-1007",
+      "skills": [
+        "data entry",
+        "microsoft office",
+        "scheduling",
+        "phone support"
+      ],
+      "availability_raw": "weekdays 9-5",
+      "interests": [
+        "administrative"
+      ],
+      "max_hours_per_week": 15,
+      "commitment_months": 3,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Linda Brooks",
+        "phone": "(217)555-1008"
+      },
+      "notes": "Currently between jobs. Very flexible schedule. 5 years office admin experience.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-005",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@email.com",
+      "phone": "(217)555-1009",
+      "skills": [
+        "nursing",
+        "first aid",
+        "mental health counseling"
+      ],
+      "availability_raw": "Saturday 8-4,Sunday 8-4",
+      "interests": [
+        "medical-support"
+      ],
+      "max_hours_per_week": 8,
+      "commitment_months": 12,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Raj Sharma",
+        "phone": "(217)555-1010"
+      },
+      "notes": "Registered nurse at Memorial Hospital. Weekend availability only.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-006",
+      "name": "Marcus Williams",
+      "email": "marcus.williams@email.com",
+      "phone": "(217)555-1011",
+      "skills": [
+        "sports coaching",
+        "arts",
+        "music"
+      ],
+      "availability_raw": "Tuesday 3-7,Thursday 3-7,Saturday 10-4",
+      "interests": [
+        "youth-programs"
+      ],
+      "max_hours_per_week": 10,
+      "commitment_months": 6,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Patricia Williams",
+        "phone": "(217)555-1012"
+      },
+      "notes": "Youth basketball coach at YMCA. Teaches guitar on the side.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-007",
+      "name": "Elena Vasquez",
+      "email": "elena.vasquez@email.com",
+      "phone": "(217)555-1013",
+      "skills": [
+        "event planning",
+        "social media",
+        "marketing",
+        "public speaking"
+      ],
+      "availability_raw": "Friday 9-5,Saturday 9-5",
+      "interests": [
+        "fundraising"
+      ],
+      "max_hours_per_week": 10,
+      "commitment_months": 6,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Carlos Vasquez",
+        "phone": "(217)555-1014"
+      },
+      "notes": "Marketing coordinator at local ad agency. Runs nonprofit volunteer fundraisers annually.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-008",
+      "name": "James O'Connor",
+      "email": "james.oconnor@email.com",
+      "phone": "(217)555-1015",
+      "skills": [],
+      "availability_raw": "Tuesday evenings only",
+      "interests": [
+        "general"
+      ],
+      "max_hours_per_week": 2,
+      "commitment_months": 1,
+      "background_check_consent": false,
+      "emergency_contact": {
+        "name": "",
+        "phone": ""
+      },
+      "notes": "No skills listed. Only 1 month commitment. Background check not consented. Incomplete emergency contact.",
+      "validation_errors": [
+        "missing emergency contact name"
+      ],
+      "is_complete": false
+    },
+    {
+      "id": "APP-009",
+      "name": "Fatima Al-Hassan",
+      "email": "fatima.alhassan@email.com",
+      "phone": "(217)555-1017",
+      "skills": [
+        "tutoring",
+        "education",
+        "writing",
+        "data entry"
+      ],
+      "availability_raw": "Monday 1-5,Wednesday 1-5,Friday 1-5",
+      "interests": [
+        "youth-programs"
+      ],
+      "max_hours_per_week": 8,
+      "commitment_months": 9,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Yusuf Al-Hassan",
+        "phone": "(217)555-1018"
+      },
+      "notes": "Graduate student in education. Strong writing skills. Prefers afternoon shifts.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-010",
+      "name": "Robert Chang",
+      "email": "robert.chang@email.com",
+      "phone": "(217)555-1019",
+      "skills": [
+        "food safety",
+        "customer service",
+        "spanish"
+      ],
+      "availability_raw": "Saturday 8-2,Sunday 8-2",
+      "interests": [
+        "food-bank"
+      ],
+      "max_hours_per_week": 6,
+      "commitment_months": 6,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Nancy Chang",
+        "phone": "(217)555-1020"
+      },
+      "notes": "Restaurant manager. Weekend mornings only. Food handler certified.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-011",
+      "name": "Michelle Torres",
+      "email": "michelle.torres@email.com",
+      "phone": "(217)555-1021",
+      "skills": [
+        "social work",
+        "mental health",
+        "companionship"
+      ],
+      "availability_raw": "Wednesday 9-3,Thursday 9-3",
+      "interests": [
+        "elder-care"
+      ],
+      "max_hours_per_week": 12,
+      "commitment_months": 12,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Antonio Torres",
+        "phone": "(217)555-1022"
+      },
+      "notes": "Licensed clinical social worker. Specializes in geriatric care.",
+      "validation_errors": [],
+      "is_complete": true
+    },
+    {
+      "id": "APP-012",
+      "name": "Kevin Walsh",
+      "email": "kevin.walsh@email.com",
+      "phone": "(217)555-1023",
+      "skills": [
+        "hard worker",
+        "team player"
+      ],
+      "availability_raw": "flexible",
+      "interests": [
+        "general"
+      ],
+      "max_hours_per_week": 0,
+      "commitment_months": 0,
+      "background_check_consent": true,
+      "emergency_contact": {
+        "name": "Susan Walsh",
+        "phone": "(217)555-1024"
+      },
+      "notes": "No specific skills. Max hours listed as 0. Availability too vague.",
+      "validation_errors": [],
+      "is_complete": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# Volunteer Shift Scheduling Rules
+# Used by the shift-scheduler agent to build equitable, coverage-complete schedules
+
+scheduling_period: weekly
+
+coverage_requirements:
+  minimum_per_shift:
+    default: 2
+    youth-programs: 3        # Always need extra coverage for child safety
+    elder-care: 2
+    food-bank: 4             # High-volume location needs good coverage
+    administrative: 1
+    fundraising: 2
+    medical-support: 2
+
+volunteer_hour_limits:
+  maximum_per_week: 20       # Hard cap — never exceed volunteer's stated max
+  maximum_per_day: 8
+  minimum_rest_between_shifts_hours: 10
+  prefer_consecutive_days: true   # Try to schedule volunteers on consecutive days
+
+fairness_rules:
+  rotate_undesirable_shifts: true     # Early morning and late evening shifts should rotate
+  balance_weekend_shifts: true        # Distribute weekend shifts equitably
+  respect_shift_preferences: true     # Honor preferred vs available distinction when possible
+  max_consecutive_days: 5
+
+shift_definitions:
+  - name: "Morning"
+    start: "08:00"
+    end: "12:00"
+  - name: "Afternoon"
+    start: "12:00"
+    end: "17:00"
+  - name: "Evening"
+    start: "17:00"
+    end: "21:00"
+  - name: "Full Day"
+    start: "09:00"
+    end: "17:00"
+
+conflict_resolution:
+  coverage_priority_order:
+    - youth-programs
+    - medical-support
+    - elder-care
+    - food-bank
+    - fundraising
+    - administrative
+  when_understaffed: "flag_and_assign_best_available"
+  when_volunteer_unavailable: "move_to_backup_assignment"
+
+notifications:
+  coverage_warning_threshold: 0.5    # Flag shifts filled at less than 50% of minimum
+  send_schedule_to_volunteers: false  # Set true when email integration is configured

@@ -1,0 +1,295 @@
+phases:
+  ingest-applications:
+    mode: command
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    command:
+      program: bash
+      args: ["-c", "bash scripts/ingest.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+
+  screen-applications:
+    mode: agent
+    agent: application-screener
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    directive: |
+      Screen the volunteer applications in data/validated-applications.json.
+
+      Before screening, read config/screening-criteria.yaml to understand the organization's requirements,
+      minimum qualifications, and any automatic disqualifiers.
+
+      For each applicant, evaluate:
+      1. Completeness — all required fields filled with substantive content
+      2. Skill alignment — at least one relevant skill matching open opportunities
+      3. Availability — at least 4 hours/week overlap with typical shift windows
+      4. Background check consent — must be marked true for in-person roles
+      5. Red flags — implausible claims, scheduling conflicts, conduct issues
+
+      Produce data/screened-applications.json with this exact structure:
+      {
+        "screened_at": "<ISO timestamp>",
+        "total_applicants": <number>,
+        "approved": <number>,
+        "waitlisted": <number>,
+        "declined": <number>,
+        "applicants": [
+          {
+            "id": "<applicant-id>",
+            "name": "<full name>",
+            "email": "<email>",
+            "verdict": "approve" | "waitlist" | "decline",
+            "reasoning": "<specific evidence-based explanation>",
+            "skills_matched": ["<skill1>", ...],
+            "availability_hours_per_week": <number>,
+            "notes": "<any important notes for matching>"
+          }
+        ]
+      }
+
+      Your phase verdict should reflect the overall batch:
+      - approve: Sufficient approved applicants to proceed with matching
+      - waitlist: All applicants waitlisted (no approved — trigger reporting only)
+      - decline: All applicants declined (no approved — trigger reporting only)
+
+      Use sequential-thinking for borderline cases where the verdict isn't clear-cut.
+    decision_contract:
+      required_fields: [verdict, reasoning]
+    output_contract:
+      file: data/screened-applications.json
+      required_fields: [screened_at, total_applicants, approved, applicants]
+
+  match-volunteers:
+    mode: agent
+    agent: opportunity-matcher
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    directive: |
+      Match approved volunteers to open opportunities.
+
+      Read:
+      - data/screened-applications.json — filter to applicants with verdict "approve"
+      - data/opportunities.json — all open volunteer opportunities with requirements
+
+      For each approved volunteer, calculate match scores against all opportunities:
+      - Skill score (0-100): Overlap between volunteer skills and required/preferred skills
+      - Schedule score (0-100): Hour overlap between volunteer availability and shift windows
+      - Interest score (0-100): Alignment between volunteer's stated interests and opportunity type
+      - Location score (0-100): In-person/remote preference match
+
+      Weighted total = (skill * 0.4) + (schedule * 0.3) + (interest * 0.2) + (location * 0.1)
+
+      Assign each volunteer their highest-scoring opportunity as primary, then 2 backups.
+      Ensure minimum coverage per opportunity is met before secondary assignments.
+
+      Write data/match-assignments.json with this structure:
+      {
+        "matched_at": "<ISO timestamp>",
+        "total_volunteers": <number>,
+        "total_opportunities": <number>,
+        "assignments": [
+          {
+            "volunteer_id": "<id>",
+            "volunteer_name": "<name>",
+            "volunteer_email": "<email>",
+            "primary_assignment": {
+              "opportunity_id": "<id>",
+              "opportunity_name": "<name>",
+              "match_score": <0-100>,
+              "match_breakdown": { "skill": 0, "schedule": 0, "interest": 0, "location": 0 },
+              "role_description": "<specific role details>",
+              "shift_windows": ["<day> <time range>", ...]
+            },
+            "backup_assignments": [
+              { "opportunity_id": "<id>", "opportunity_name": "<name>", "match_score": <0-100> }
+            ],
+            "weekly_hours_committed": <number>
+          }
+        ],
+        "coverage_summary": {
+          "<opportunity_id>": {
+            "name": "<name>",
+            "required_volunteers": <number>,
+            "assigned_volunteers": <number>,
+            "coverage_met": true | false
+          }
+        }
+      }
+
+      Use sequential-thinking to reason through complex matching trade-offs.
+
+  review-matches:
+    mode: agent
+    agent: match-reviewer
+    capabilities:
+      mutates_state: false
+      writes_files: false
+    directive: |
+      Review the volunteer-opportunity matches in data/match-assignments.json for quality and correctness.
+
+      Check against:
+      - data/opportunities.json: Minimum volunteer requirements per opportunity
+      - data/screened-applications.json: Volunteer skills, availability, and hours limits
+      - config/scheduling-rules.yaml: Coverage minimums and any special constraints
+
+      Issues to flag as rework:
+      - Any opportunity with coverage_met: false and at least one unassigned approved volunteer
+      - Any volunteer assigned hours exceeding their stated maximum weekly hours
+      - Any assignment where volunteer lacks a required (not just preferred) skill
+      - Any shift window that doesn't overlap with volunteer's stated availability
+
+      Issues to flag as reject:
+      - data/match-assignments.json is empty or malformed
+      - Fewer than 25% of opportunities have coverage met (systemic matching failure)
+      - Multiple volunteers assigned duplicate primary opportunities
+
+      If approving, provide a summary of match quality and any minor advisory notes.
+      If reworking, list EXACTLY which assignments to fix and why — be specific enough for the matcher to act.
+    decision_contract:
+      required_fields: [verdict, reasoning]
+    retry_policy:
+      max_attempts: 3
+      on_failure: continue
+
+  generate-onboarding:
+    mode: agent
+    agent: onboarding-writer
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    directive: |
+      Generate personalized onboarding packets for all matched volunteers.
+
+      Read data/match-assignments.json to get the list of volunteers and their assignments.
+      Read templates/ directory for the base templates to personalize.
+      Read config/program-config.yaml for organization details (name, address, contacts, policies).
+
+      For each volunteer, create output/onboarding-packets/<firstname-lastname>.md containing:
+
+      ## 1. Welcome Letter (personalized)
+      Use templates/welcome-letter.md as base. Reference:
+      - The volunteer's name and their specific skills you're excited about
+      - Their assigned opportunity and why they're a great fit
+      - The program start date and key milestones
+
+      ## 2. Role Guide (role-specific)
+      Use templates/role-guide.md as base. Include:
+      - Detailed responsibilities for their specific opportunity
+      - Who they'll work with (supervisor name/title from opportunities.json)
+      - Success metrics and what a great volunteer performance looks like
+      - Common scenarios and how to handle them
+
+      ## 3. Policy Summary
+      Core policies (2-3 paragraphs): code of conduct, photo/media consent, communication expectations,
+      reporting concerns, attendance and cancellation policy
+
+      ## 4. Training Checklist
+      Use templates/training-checklist.md as base. Customize for their role:
+      - Required orientations (mark as required vs recommended)
+      - Online modules and estimated completion time
+      - In-person shadowing requirements if applicable
+
+      ## 5. First Day Instructions
+      - Exact arrival location, parking/transit, who to ask for
+      - What to wear/bring
+      - Day-one schedule overview
+
+      ## 6. Key Contacts
+      Program coordinator, their direct supervisor, emergency line
+
+      Create the output/onboarding-packets/ directory if it doesn't exist.
+      Name files as: <firstname-lastname>.md (all lowercase, hyphens, no spaces)
+
+  build-schedule:
+    mode: agent
+    agent: shift-scheduler
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    directive: |
+      Build the volunteer shift schedule for the upcoming week.
+
+      Read:
+      - data/match-assignments.json — confirmed volunteer assignments and availability windows
+      - data/opportunities.json — shift definitions (days, times, durations) for each opportunity
+      - config/scheduling-rules.yaml — minimum coverage, maximum hours, fairness rules
+
+      Process:
+      1. Determine the scheduling window (next 7 days from today)
+      2. For each opportunity, enumerate its required shifts during the window
+      3. For each shift, find all volunteers assigned to that opportunity who are available
+      4. Assign volunteers to shifts respecting weekly hour caps and preference ordering
+      5. Check coverage — flag any shifts below minimum staffing
+
+      Output files:
+      output/schedules/weekly-schedule.json:
+      {
+        "period_start": "<ISO date>",
+        "period_end": "<ISO date>",
+        "generated_at": "<ISO timestamp>",
+        "coverage_warnings": [
+          { "shift_id": "<id>", "opportunity": "<name>", "required": <n>, "assigned": <n> }
+        ],
+        "shifts": [
+          {
+            "shift_id": "<id>",
+            "opportunity_id": "<id>",
+            "opportunity_name": "<name>",
+            "date": "<ISO date>",
+            "start_time": "<HH:MM>",
+            "end_time": "<HH:MM>",
+            "assigned_volunteers": ["<name>", ...],
+            "coverage_status": "met" | "partial" | "unfilled"
+          }
+        ]
+      }
+
+      output/schedules/volunteer-calendars/<firstname-lastname>.json for each volunteer:
+      {
+        "volunteer_name": "<name>",
+        "period": { "start": "<ISO date>", "end": "<ISO date>" },
+        "total_hours": <number>,
+        "shifts": [
+          { "date": "<ISO date>", "opportunity": "<name>", "start": "<HH:MM>", "end": "<HH:MM>" }
+        ]
+      }
+
+      Create output/schedules/ and output/schedules/volunteer-calendars/ directories as needed.
+
+  generate-impact-report:
+    mode: agent
+    agent: impact-reporter
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    directive: |
+      Generate a comprehensive program impact report from all available pipeline data.
+
+      Read all available data files (some may not exist if pipeline was partial):
+      - data/validated-applications.json (if exists)
+      - data/screened-applications.json (if exists)
+      - data/match-assignments.json (if exists)
+      - output/schedules/weekly-schedule.json (if exists)
+
+      Gracefully handle missing files — report on what data is available and note what's missing.
+
+      Use templates/impact-report.md as your structural template. Populate each section with real data:
+
+      1. **Executive Summary** — 3-4 bullet points with headline numbers
+      2. **Application Funnel** — table: total received / approved / waitlisted / declined + percentages
+      3. **Opportunity Coverage** — per-opportunity coverage status table
+      4. **Volunteer Profile** — skills breakdown, availability distribution, geographic stats if available
+      5. **Projected Impact** — total hours × estimated wage rate = value of volunteer contributions
+      6. **Volunteer Spotlight** — highlight 2-3 volunteers with strong profiles (first name + initial only)
+      7. **Recommendations** — 3-5 concrete, data-driven suggestions
+
+      Include a footer with generation timestamp and data sources used.
+      Write final report to output/impact-report.md.
+
+      If no data files exist at all, write a placeholder report explaining the pipeline has not yet run.

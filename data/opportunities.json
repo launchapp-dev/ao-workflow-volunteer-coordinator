@@ -1,0 +1,146 @@
+{
+  "updated_at": "2026-03-31T00:00:00Z",
+  "opportunities": [
+    {
+      "id": "OPP-001",
+      "name": "After-School Tutoring Program",
+      "type": "youth-programs",
+      "description": "Provide academic tutoring and homework help to K-8 students Monday-Thursday afternoons at Springfield Elementary.",
+      "supervisor": { "name": "Ms. Linda Foster", "title": "Youth Programs Manager", "email": "lfoster@helpinghands.org" },
+      "location": "Springfield Elementary, 400 Elm St",
+      "remote_option": false,
+      "required_skills": ["tutoring", "education"],
+      "preferred_skills": ["Spanish", "math", "reading", "childcare"],
+      "minimum_volunteers": 3,
+      "maximum_volunteers": 6,
+      "shifts": [
+        { "day": "Monday", "start": "14:30", "end": "17:30" },
+        { "day": "Tuesday", "start": "14:30", "end": "17:30" },
+        { "day": "Wednesday", "start": "14:30", "end": "17:30" },
+        { "day": "Thursday", "start": "14:30", "end": "17:30" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 3
+    },
+    {
+      "id": "OPP-002",
+      "name": "Food Bank Distribution",
+      "type": "food-bank",
+      "description": "Sort, pack, and distribute food pantry items to community members at the main food bank location. Includes inventory management and client check-in.",
+      "supervisor": { "name": "Tom Reyes", "title": "Food Bank Operations Lead", "email": "treyes@helpinghands.org" },
+      "location": "1245 Community Way, Main Warehouse",
+      "remote_option": false,
+      "required_skills": ["customer service"],
+      "preferred_skills": ["food safety", "inventory management", "forklift certification", "Spanish"],
+      "minimum_volunteers": 4,
+      "maximum_volunteers": 10,
+      "shifts": [
+        { "day": "Tuesday", "start": "06:00", "end": "10:00" },
+        { "day": "Thursday", "start": "06:00", "end": "10:00" },
+        { "day": "Saturday", "start": "08:00", "end": "14:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 3
+    },
+    {
+      "id": "OPP-003",
+      "name": "Senior Companion Program",
+      "type": "elder-care",
+      "description": "Provide companionship, light assistance, and social engagement to isolated seniors at their homes or at the Meadowbrook Senior Center.",
+      "supervisor": { "name": "Dr. Angela Kim", "title": "Elder Care Programs Director", "email": "akim@helpinghands.org" },
+      "location": "Various home visits + Meadowbrook Senior Center, 789 Oak Ave",
+      "remote_option": false,
+      "required_skills": ["companionship"],
+      "preferred_skills": ["driving", "meal prep", "light housekeeping", "social work", "mental health"],
+      "minimum_volunteers": 2,
+      "maximum_volunteers": 5,
+      "shifts": [
+        { "day": "Monday", "start": "10:00", "end": "15:00" },
+        { "day": "Wednesday", "start": "10:00", "end": "15:00" },
+        { "day": "Friday", "start": "10:00", "end": "15:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 6
+    },
+    {
+      "id": "OPP-004",
+      "name": "Administrative Support Team",
+      "type": "administrative",
+      "description": "Support the volunteer coordination office with data entry, phone intake, scheduling, and general administrative tasks.",
+      "supervisor": { "name": "James Okafor", "title": "Volunteer Coordinator", "email": "jokafor@helpinghands.org" },
+      "location": "1245 Community Way, Admin Suite",
+      "remote_option": true,
+      "required_skills": ["data entry"],
+      "preferred_skills": ["Microsoft Office", "scheduling", "phone support", "writing"],
+      "minimum_volunteers": 1,
+      "maximum_volunteers": 3,
+      "shifts": [
+        { "day": "Monday", "start": "09:00", "end": "17:00" },
+        { "day": "Tuesday", "start": "09:00", "end": "17:00" },
+        { "day": "Wednesday", "start": "09:00", "end": "17:00" },
+        { "day": "Thursday", "start": "09:00", "end": "17:00" },
+        { "day": "Friday", "start": "09:00", "end": "17:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 3
+    },
+    {
+      "id": "OPP-005",
+      "name": "Community Fundraising Events",
+      "type": "fundraising",
+      "description": "Help plan, promote, and execute fundraising events including galas, 5K runs, silent auctions, and social media campaigns.",
+      "supervisor": { "name": "Elena Rodriguez", "title": "Development Coordinator", "email": "erodriguez@helpinghands.org" },
+      "location": "Various + Remote for social media work",
+      "remote_option": true,
+      "required_skills": ["event planning"],
+      "preferred_skills": ["social media", "marketing", "public speaking", "writing"],
+      "minimum_volunteers": 2,
+      "maximum_volunteers": 4,
+      "shifts": [
+        { "day": "Friday", "start": "09:00", "end": "17:00" },
+        { "day": "Saturday", "start": "09:00", "end": "17:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 6
+    },
+    {
+      "id": "OPP-006",
+      "name": "Youth Arts & Athletics",
+      "type": "youth-programs",
+      "description": "Lead after-school sports coaching, music lessons, and arts programming for youth ages 8-16. Work with small groups of 5-12 students.",
+      "supervisor": { "name": "Ms. Linda Foster", "title": "Youth Programs Manager", "email": "lfoster@helpinghands.org" },
+      "location": "Community Center Gym & Arts Room",
+      "remote_option": false,
+      "required_skills": ["sports coaching", "arts", "music"],
+      "preferred_skills": ["childcare", "education"],
+      "minimum_volunteers": 2,
+      "maximum_volunteers": 4,
+      "shifts": [
+        { "day": "Tuesday", "start": "15:00", "end": "19:00" },
+        { "day": "Thursday", "start": "15:00", "end": "19:00" },
+        { "day": "Saturday", "start": "10:00", "end": "14:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 6
+    },
+    {
+      "id": "OPP-007",
+      "name": "Medical Wellness Clinic",
+      "type": "medical-support",
+      "description": "Assist at the community wellness clinic providing health screenings, first aid support, and mental health check-ins for uninsured community members.",
+      "supervisor": { "name": "Dr. Patricia Nguyen", "title": "Clinic Medical Director", "email": "pnguyen@helpinghands.org" },
+      "location": "1245 Community Way, Clinic Wing",
+      "remote_option": false,
+      "required_skills": ["first aid", "nursing", "mental health"],
+      "preferred_skills": ["social work", "EMT"],
+      "minimum_volunteers": 2,
+      "maximum_volunteers": 4,
+      "shifts": [
+        { "day": "Saturday", "start": "08:00", "end": "16:00" },
+        { "day": "Sunday", "start": "08:00", "end": "16:00" }
+      ],
+      "background_check_required": true,
+      "commitment_months": 12
+    }
+  ]
+}

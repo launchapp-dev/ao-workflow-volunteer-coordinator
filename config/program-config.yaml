@@ -1,0 +1,61 @@
+# Program Configuration
+# Organization details and program settings for the volunteer coordinator pipeline
+
+organization:
+  name: "Helping Hands Community Center"
+  short_name: "Helping Hands"
+  address: "1245 Community Way, Springfield, IL 62701"
+  phone: "(217) 555-0100"
+  email: "volunteers@helpinghands.org"
+  website: "https://helpinghands.org"
+  timezone: "America/Chicago"
+  tax_id: "EIN: 52-1234567"
+
+contacts:
+  volunteer_coordinator:
+    name: "Maria Chen"
+    title: "Volunteer Programs Director"
+    email: "mchen@helpinghands.org"
+    phone: "(217) 555-0101"
+  assistant_coordinator:
+    name: "James Okafor"
+    title: "Volunteer Coordinator"
+    email: "jokafor@helpinghands.org"
+    phone: "(217) 555-0102"
+  emergency:
+    name: "24/7 Program Hotline"
+    phone: "(217) 555-0199"
+
+onboarding:
+  orientation_schedule: "First and third Saturdays, 9:00 AM"
+  orientation_location: "Room 101, Main Building"
+  orientation_duration_hours: 3
+  background_check_vendor: "Checkr"
+  background_check_turnaround_days: 5
+  uniform_required: false
+  badge_required: true
+  badge_pickup: "Reception desk, weekdays 9 AM - 5 PM"
+
+program_start_date: "2026-04-07"   # Next orientation date
+
+policies:
+  code_of_conduct_url: "https://helpinghands.org/volunteer-code"
+  photo_consent_default: true
+  social_media_policy: "Do not photograph clients without explicit written consent. Tag @helpinghandscc with prior approval only."
+  attendance_policy: "48 hours notice required for shift cancellations. Three no-shows result in program review."
+  communication_channel: "WhatsApp group per opportunity team + email for official communications"
+  grievance_process: "Speak to direct supervisor first, then escalate to volunteer coordinator"
+
+recognition:
+  milestone_hours: [25, 50, 100, 250, 500]
+  annual_appreciation_event: "June — Volunteer Appreciation Dinner"
+  newsletter_spotlight: true
+  reference_letters: "Available after 100 hours of service"
+
+opportunity_types:
+  - youth-programs
+  - elder-care
+  - food-bank
+  - administrative
+  - fundraising
+  - medical-support

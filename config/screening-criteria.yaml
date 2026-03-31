@@ -1,0 +1,51 @@
+# Volunteer Application Screening Criteria
+# Used by the application-screener agent to evaluate incoming applications
+
+organization:
+  name: "Helping Hands Community Center"
+  minimum_age: 16
+  background_check_required_for: ["youth-programs", "elder-care", "medical-support"]
+
+required_fields:
+  - name
+  - email
+  - phone
+  - skills
+  - availability
+  - interests
+  - emergency_contact_name
+  - emergency_contact_phone
+  - background_check_consent
+
+minimum_requirements:
+  weekly_hours_minimum: 4
+  commitment_months_minimum: 3
+  skills_minimum: 1
+
+automatic_decline:
+  - reason: "Background check consent missing for protected programs"
+    applies_to: ["youth-programs", "elder-care", "medical-support"]
+  - reason: "Fewer than 2 hours per week available"
+    condition: "weekly_hours_available < 2"
+  - reason: "Under minimum age without parental consent"
+    condition: "age < 16 AND parental_consent != true"
+
+waitlist_triggers:
+  - reason: "Skills don't match any currently open opportunities but applicant shows strong potential"
+  - reason: "Availability only overlaps with fully-staffed shifts"
+  - reason: "Commitment period shorter than 3 months but applicant is otherwise strong"
+
+red_flags:
+  - "Availability described as 'flexible' with no specific times given"
+  - "Skills list contains only generic terms (e.g., 'hard worker', 'team player') with no specifics"
+  - "Stated maximum hours is 0 or missing"
+  - "Emergency contact missing or same person as applicant"
+  - "Multiple scheduling contradictions (e.g., available 'all day' but also 'evenings only')"
+
+preferred_skills_by_opportunity_type:
+  youth-programs: ["childcare", "education", "tutoring", "sports coaching", "arts", "music"]
+  elder-care: ["companionship", "transportation", "meal prep", "light housekeeping", "healthcare"]
+  food-bank: ["inventory management", "customer service", "forklift", "food safety", "Spanish"]
+  administrative: ["data entry", "Microsoft Office", "scheduling", "phone support", "writing"]
+  fundraising: ["sales", "marketing", "event planning", "social media", "public speaking"]
+  medical-support: ["nursing", "EMT", "first aid", "mental health", "social work"]

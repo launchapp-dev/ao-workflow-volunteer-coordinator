@@ -1,0 +1,10 @@
+schedules:
+  - id: weekly-scheduling
+    cron: "0 8 * * 1"
+    workflow_ref: weekly-scheduling
+    enabled: true
+
+  - id: monthly-impact
+    cron: "0 9 1 * *"
+    workflow_ref: monthly-reporting
+    enabled: true

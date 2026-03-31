@@ -1,0 +1,61 @@
+default_workflow_ref: full-coordination
+
+workflows:
+  - id: full-coordination
+    name: "Full Volunteer Coordination Pipeline"
+    description: "End-to-end pipeline from raw applications through screening, matching, onboarding, scheduling, and impact reporting"
+    phases:
+      - ingest-applications
+      - screen-applications:
+          on_verdict:
+            waitlist:
+              target: generate-impact-report
+            decline:
+              target: generate-impact-report
+          max_rework_attempts: 0
+      - match-volunteers
+      - review-matches:
+          on_verdict:
+            rework:
+              target: match-volunteers
+            reject:
+              target: generate-impact-report
+          max_rework_attempts: 3
+      - generate-onboarding
+      - build-schedule
+      - generate-impact-report
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: weekly-scheduling
+    name: "Weekly Schedule Rebuild"
+    description: "Lightweight weekly workflow to rebuild shift schedules for the upcoming week — no re-screening or re-matching"
+    phases:
+      - build-schedule
+      - generate-impact-report
+
+  - id: monthly-reporting
+    name: "Monthly Impact Report"
+    description: "Compiles a comprehensive monthly impact report from all existing pipeline data"
+    phases:
+      - generate-impact-report
+
+  - id: new-batch-matching
+    name: "New Batch Volunteer Matching"
+    description: "Matches a new batch of pre-screened volunteers to open opportunities and generates onboarding materials"
+    phases:
+      - match-volunteers
+      - review-matches:
+          on_verdict:
+            rework:
+              target: match-volunteers
+            reject:
+              target: generate-impact-report
+          max_rework_attempts: 3
+      - generate-onboarding
+      - build-schedule
